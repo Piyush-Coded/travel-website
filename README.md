@@ -1,36 +1,165 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Wanderlust - Premium Travel Website
 
-## Getting Started
+A modern, animated travel website built with Next.js 14, featuring an AI chatbot assistant.
 
-First, run the development server:
+## Features
 
+### Frontend
+- **Animated Hero** - Full-screen slideshow with parallax effects and search
+- **Premium Cards** - 3D tilt animations, hover effects, and smooth transitions
+- **Responsive Design** - Mobile-first approach with beautiful layouts
+- **Framer Motion** - Smooth page transitions and scroll animations
+- **Dark/Light Theme** - Modern glassmorphism UI elements
+
+### Backend & Database
+- **Next.js API Routes** - RESTful API endpoints
+- **Prisma ORM** - Type-safe database queries
+- **SQLite/PostgreSQL** - Flexible database support
+- **NextAuth.js** - Secure authentication (Google, Email/Password)
+
+### Core Pages
+- **Home** - Hero, featured destinations, categories, testimonials
+- **Destinations** - Browse, search, and filter destinations
+- **Destination Detail** - Full details, gallery, booking sidebar
+- **Bookings** - View and manage your trips
+- **Dashboard** - User profile, stats, activity
+- **Wishlist** - Save favorite destinations
+- **Auth** - Login and registration pages
+
+### AI Chatbot
+- **Intelligent Assistant** - Powered by OpenAI GPT
+- **Travel Recommendations** - Get personalized suggestions
+- **Natural Conversation** - Ask anything about travel
+- **Fallback Responses** - Works without API key
+
+### Payments
+- **Stripe Integration** - Secure checkout for bookings
+- **Session Management** - Track booking status
+
+## Tech Stack
+
+| Layer | Technology |
+|-------|-----------|
+| Frontend | Next.js 14, TypeScript, Tailwind CSS, Framer Motion |
+| Backend | Next.js API Routes, Prisma ORM |
+| Database | SQLite (development) / PostgreSQL (production) |
+| Auth | NextAuth.js |
+| Payments | Stripe |
+| AI | OpenAI GPT-3.5 |
+| Icons | Lucide React |
+
+## Setup Instructions
+
+### 1. Install Dependencies
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cd D:/travel-project
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Set Up Environment
+```bash
+cp .env.example .env.local
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Edit `.env.local` and add your API keys:
+- `OPENAI_API_KEY` - For AI chatbot (optional, has fallback)
+- `STRIPE_SECRET_KEY` - For payments (optional, has mock)
+- `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` - For Google sign-in
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 3. Set Up Database
+```bash
+npx prisma generate
+npx prisma db push
+```
 
-## Learn More
+### 4. Run Development Server
+```bash
+npm run dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+Visit http://localhost:3000
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+travel-project/
+├── prisma/
+│   └── schema.prisma          # Database schema
+├── src/
+│   ├── app/
+│   │   ├── (auth)/            # Login, Register pages
+│   │   ├── (main)/            # Main app pages
+│   │   │   ├── destinations/  # Browse destinations
+│   │   │   ├── bookings/      # My bookings
+│   │   │   ├── dashboard/     # User dashboard
+│   │   │   └── wishlist/      # Saved destinations
+│   │   └── api/               # API routes
+│   │       ├── auth/          # Authentication
+│   │       ├── bookings/      # Booking management
+│   │       ├── chat/          # AI Chatbot
+│   │       └── destinations/  # Destinations CRUD
+│   ├── components/
+│   │   ├── ui/                # Reusable UI (Button, Input)
+│   │   ├── home/              # Home page components
+│   │   ├── destinations/      # Destination components
+│   │   ├── layout/            # Navbar, Footer
+│   │   └── chatbot/           # AI Chatbot
+│   ├── lib/                   # Utilities, auth, prisma
+│   ├── styles/                # Animation variants
+│   └── types/                 # TypeScript types
+└── .env.example               # Environment template
+```
 
-## Deploy on Vercel
+## API Endpoints
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/api/auth/register` | Create account |
+| POST | `/api/auth/[...nextauth]` | Sign in |
+| GET | `/api/destinations` | List destinations |
+| POST | `/api/destinations` | Create destination |
+| GET | `/api/bookings` | User's bookings |
+| POST | `/api/bookings` | Create booking |
+| PATCH | `/api/bookings` | Update booking |
+| POST | `/api/chat` | AI chatbot |
+| POST | `/api/stripe` | Checkout session |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## AI Chatbot Features
+
+The chatbot can:
+- Recommend destinations based on preferences
+- Provide travel tips and advice
+- Help plan itineraries
+- Answer questions about destinations
+- Suggest best times to visit
+- Provide budget estimates
+
+### Example Questions
+- "What are the best beach destinations?"
+- "Plan a romantic getaway to Europe"
+- "Budget-friendly trips for families"
+- "Best time to visit Japan?"
+
+## Customization
+
+### Adding New Destinations
+Add to the database or edit `mockDestinations` in the destinations page.
+
+### Changing Colors
+Edit the Tailwind config or component classes to change the amber/orange theme.
+
+### Enabling Features
+- Add `OPENAI_API_KEY` to enable full AI chatbot
+- Add `STRIPE_SECRET_KEY` to enable real payments
+- Add Google OAuth credentials for social login
+
+## Build for Production
+
+```bash
+npm run build
+npm start
+```
+
+---
+
+Built with Next.js 14, Tailwind CSS, Framer Motion, and Prisma
